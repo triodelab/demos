@@ -1,0 +1,122 @@
+/* Base reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Canvas background (soft paper tone) */
+body {
+  background: #e9e5de;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: sans-serif;
+}
+
+/* Main canvas */
+.canvas {
+  width: 700px;
+  height: 700px;
+  background: #e6e1d9;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Boat container */
+.boat {
+  position: absolute;
+  bottom: 300px;
+  left: 250px;
+  width: 180px;
+  height: 40px;
+}
+
+/* Boat hull */
+.boat::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 16px;
+  background: #111;
+  border-radius: 0 0 60px 60px;
+  transform: skewX(-10deg);
+  bottom: 0;
+  left: 0;
+}
+
+/* Front tip */
+.boat::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 18px;
+  background: #111;
+  border-radius: 100% 0 0 100%;
+  transform: rotate(-20deg);
+  bottom: 6px;
+  left: -10px;
+}
+
+/* Rear small mass */
+.rear {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  width: 18px;
+  height: 12px;
+  background: #111;
+  border-radius: 3px;
+  opacity: 0.9;
+}
+
+/* Subtle ink fade behind boat */
+.fade {
+  position: absolute;
+  right: -20px;
+  bottom: 2px;
+  width: 120px;
+  height: 20px;
+  background: linear-gradient(to right, rgba(0,0,0,0.35), transparent);
+  filter: blur(3px);
+  opacity: 0.4;
+}
+
+/* Fisherman container */
+.fisherman {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+}
+
+/* Body */
+.body {
+  width: 3px;
+  height: 26px;
+  background: #111;
+  position: relative;
+}
+
+/* Arm */
+.arm {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: #111;
+  transform: rotate(-40deg);
+  top: 6px;
+  left: 2px;
+}
+
+/* Fishing pole */
+.pole {
+  position: absolute;
+  width: 2px;
+  height: 70px;
+  background: #111;
+  transform: rotate(-70deg);
+  transform-origin: bottom left;
+  top: -55px;
+  left: 2px;
+}
